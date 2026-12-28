@@ -99,11 +99,17 @@ export default function FlappyDuel() {
   };
 
   useEffect(() => {
+    const clearPressedKeys = () => {
+      keys.current = {};
+    };
+
     window.addEventListener('keydown', handleKeyDown);
     window.addEventListener('keyup', handleKeyUp);
+    window.addEventListener('blur', clearPressedKeys);
     return () => {
       window.removeEventListener('keydown', handleKeyDown);
       window.removeEventListener('keyup', handleKeyUp);
+      window.removeEventListener('blur', clearPressedKeys);
     };
   }, [screen, gameMode]);
 
